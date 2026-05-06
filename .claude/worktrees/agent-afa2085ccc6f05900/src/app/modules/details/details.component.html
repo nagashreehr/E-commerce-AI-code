@@ -1,0 +1,16 @@
+<div class="details-page fade-in">
+  <div class="details-card">
+    <div class="details-image-col">
+      <img class="details-img" src="{{bookdetails.book_image}}" alt="{{bookdetails.book_name}}">
+    </div>
+
+    <div class="details-info-col">
+      <span class="genre-tag">{{ bookdetails.book_genre }}</span>
+      <h1 class="details-title">{{ bookdetails.book_name }}</h1>
+      <p class="details-author">by <strong>{{ bookdetails.book_author }}</strong></p>
+      <p class="details-price">&#8377; {{ bookdetails.book_price }}</p>
+      <mat-divider class="divider"></mat-divider>
+      <p class="details-description">{{ bookdetails.book_description }}</p>
+    </div>
+  </div>
+</div>

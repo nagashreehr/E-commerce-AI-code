@@ -1,0 +1,35 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <button mat-icon-button (click)="snav.toggle()" class="menu-btn">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="app-brand">
+    <mat-icon class="brand-icon">menu_book</mat-icon>
+    <span class="brand-name">BookStore</span>
+  </span>
+
+  <span class="toolbar-spacer"></span>
+
+  <nav class="nav-actions">
+    <button mat-icon-button [routerLinkActive]="['nav-active']" routerLink="/home" matTooltip="Home">
+      <mat-icon>home</mat-icon>
+    </button>
+    <button mat-icon-button [routerLinkActive]="['nav-active']" routerLink="/favourite" matTooltip="Favourites">
+      <mat-icon>favorite</mat-icon>
+    </button>
+    <button mat-icon-button [routerLinkActive]="['nav-active']" routerLink="/cart" matTooltip="Cart">
+      <mat-icon matBadge="{{cartCount}}" matBadgeColor="accent" [matBadgeHidden]="cartCount === 0">shopping_cart</mat-icon>
+    </button>
+  </nav>
+
+  <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Account" class="account-btn">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item routerLink="/login">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

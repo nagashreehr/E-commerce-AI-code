@@ -1,0 +1,25 @@
+<div class="sidenav-header">
+  <mat-icon class="sidenav-logo">menu_book</mat-icon>
+  <span class="sidenav-title">BookStore</span>
+</div>
+
+<mat-divider></mat-divider>
+
+<mat-nav-list class="sidenav-list">
+  <mat-list-item [routerLinkActive]="['active']" routerLink="/home">
+    <mat-icon matListItemIcon>home</mat-icon>
+    <span matListItemTitle>Home</span>
+  </mat-list-item>
+  <mat-list-item [routerLinkActive]="['active']" routerLink="/favourite">
+    <mat-icon matListItemIcon>favorite</mat-icon>
+    <span matListItemTitle>Favourites</span>
+  </mat-list-item>
+  <mat-list-item [routerLinkActive]="['active']" routerLink="/cart">
+    <mat-icon matListItemIcon>shopping_cart</mat-icon>
+    <span matListItemTitle>Cart</span>
+  </mat-list-item>
+  <mat-list-item [routerLinkActive]="['active']" routerLink="/products">
+    <mat-icon matListItemIcon>inventory_2</mat-icon>
+    <span matListItemTitle>Product Management</span>
+  </mat-list-item>
+</mat-nav-list>

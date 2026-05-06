@@ -1,0 +1,47 @@
+<div class="books-page">
+  <div class="page-header">
+    <h1 class="page-title">Explore Books</h1>
+    <p class="page-subtitle">Discover your next great read</p>
+  </div>
+
+  <div class="books-grid">
+    <ng-container *ngFor="let book of books">
+      <mat-card class="book-card fade-in" (click)="BookDetail(book.id)">
+        <div class="card-image-wrapper">
+          <img class="card-img" src="{{book.book_image}}" alt="{{book.book_name}}" />
+          <div class="genre-badge">{{ book.book_genre }}</div>
+        </div>
+
+        <mat-card-content class="card-body">
+          <h3 class="book-title">{{ book.book_name }}</h3>
+          <p class="book-author">by {{ book.book_author }}</p>
+          <p class="book-price">&#8377; {{ book.book_price }}</p>
+        </mat-card-content>
+
+        <mat-card-actions class="card-actions" (click)="$event.stopPropagation()">
+          <button class="fav-btn" mat-icon-button *ngIf="book.fav==true; else block"
+            (click)="updateFavourite($event,book.id,book.fav)" color="warn">
+            <mat-icon>favorite</mat-icon>
+          </button>
+          <ng-template #block>
+            <button class="fav-btn" mat-icon-button (click)="updateFavourite($event,book.id,book.fav)">
+              <mat-icon>favorite_border</mat-icon>
+            </button>
+          </ng-template>
+
+          <button class="cart-btn" color="primary" mat-raised-button
+            *ngIf="book.cart==true; else blockcart"
+            (click)="updateCart($event,book.id,book.cart)">
+            <mat-icon>remove_shopping_cart</mat-icon> Remove
+          </button>
+          <ng-template #blockcart>
+            <button class="cart-btn" color="primary" mat-raised-button
+              (click)="updateCart($event,book.id,book.cart)">
+              <mat-icon>add_shopping_cart</mat-icon> Add to Cart
+            </button>
+          </ng-template>
+        </mat-card-actions>
+      </mat-card>
+    </ng-container>
+  </div>
+</div>

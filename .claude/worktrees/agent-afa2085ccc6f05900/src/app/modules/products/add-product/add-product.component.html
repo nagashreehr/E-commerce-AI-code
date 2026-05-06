@@ -1,0 +1,77 @@
+<div class="form-page">
+  <div class="form-header">
+    <button mat-icon-button routerLink="/products" class="back-btn" matTooltip="Back to list">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1 class="form-title">Add Book</h1>
+  </div>
+
+  <mat-card class="form-card">
+    <form class="book-form" [formGroup]="AddBookForm" (ngSubmit)="onSubmitClick(AddBookForm.value)">
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="full-field">
+          <mat-label>Book Name</mat-label>
+          <input matInput placeholder="Enter book name" formControlName="book_name" />
+          <mat-error *ngIf="!AddBookForm.get('book_name')?.valid && AddBookForm.get('book_name')?.touched">
+            Book name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-field">
+          <mat-label>Genre</mat-label>
+          <input matInput placeholder="e.g. Fiction, Science" formControlName="book_genre" />
+          <mat-error *ngIf="!AddBookForm.get('book_genre')?.valid && AddBookForm.get('book_genre')?.touched">
+            Genre is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-field">
+          <mat-label>Author</mat-label>
+          <input matInput placeholder="Author name" formControlName="book_author" />
+          <mat-error *ngIf="!AddBookForm.get('book_author')?.valid && AddBookForm.get('book_author')?.touched">
+            Author name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-field">
+          <mat-label>Price (&#8377;)</mat-label>
+          <input matInput placeholder="e.g. 499" formControlName="book_price" />
+          <mat-error *ngIf="!AddBookForm.get('book_price')?.valid && AddBookForm.get('book_price')?.touched">
+            Price is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-field span-2">
+          <mat-label>Description</mat-label>
+          <textarea matInput rows="4" placeholder="Brief description of the book" formControlName="book_description"></textarea>
+          <mat-error *ngIf="!AddBookForm.get('book_description')?.valid && AddBookForm.get('book_description')?.touched">
+            Description is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="image-section">
+        <p class="image-label">Book Cover</p>
+        <label class="file-upload-btn">
+          <mat-icon>upload</mat-icon> Choose Image
+          <input type="file" accept="image/*" (change)="showPreview($event)" hidden />
+        </label>
+        <div class="image-preview" *ngIf="imageURL && imageURL !== ''">
+          <img [src]="imageURL" [alt]="AddBookForm.value.name">
+        </div>
+        <div class="image-preview" *ngIf="!imageURL">
+          <img [src]="preview" [alt]="AddBookForm.value.name">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" mat-stroked-button (click)="reset()" class="reset-btn">
+          Reset
+        </button>
+        <button type="submit" mat-raised-button color="primary" class="submit-btn">
+          <mat-icon>save</mat-icon> Save Book
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>

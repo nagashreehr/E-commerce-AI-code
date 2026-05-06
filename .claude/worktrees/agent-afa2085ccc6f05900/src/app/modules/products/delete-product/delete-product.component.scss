@@ -1,0 +1,41 @@
+.dialog-content {
+  padding: 8px;
+  text-align: center;
+}
+
+.dialog-icon {
+  margin-bottom: 8px;
+  mat-icon {
+    font-size: 52px;
+    width: 52px;
+    height: 52px;
+    opacity: 0.8;
+  }
+}
+
+h2[mat-dialog-title] {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 4px;
+}
+
+mat-dialog-content p {
+  color: #64748b;
+  font-size: 15px;
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0 8px;
+  button {
+    border-radius: 8px !important;
+    font-weight: 600;
+    padding: 0 24px;
+    height: 40px;
+    min-width: 100px;
+  }
+}

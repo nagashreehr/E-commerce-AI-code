@@ -1,0 +1,38 @@
+.sidenav-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 16px;
+  .sidenav-logo { color: #3f51b5; font-size: 28px; width: 28px; height: 28px; }
+  .sidenav-title { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+}
+
+.sidenav-list {
+  padding-top: 8px;
+}
+
+mat-list-item {
+  border-radius: 0 24px 24px 0;
+  margin-right: 12px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: #64748b;
+  font-weight: 500;
+
+  mat-icon { color: #64748b; transition: color 0.2s ease; }
+
+  &:hover {
+    background: #f0f2f5;
+    color: #3f51b5;
+    mat-icon { color: #3f51b5; }
+  }
+
+  &.active {
+    background: #e8eaf6;
+    color: #3f51b5;
+    font-weight: 600;
+    border-left: 4px solid #3f51b5;
+    mat-icon { color: #3f51b5; }
+  }
+}

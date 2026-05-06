@@ -1,0 +1,42 @@
+<div class="auth-page">
+  <div class="auth-card fade-in">
+    <div class="auth-logo">
+      <mat-icon class="logo-icon">menu_book</mat-icon>
+      <h2 class="logo-text">BookStore</h2>
+    </div>
+
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Sign in to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput placeholder="Enter your username" formControlName="username">
+        <mat-error *ngIf="!loginForm.get('username')?.valid && loginForm.get('username')?.touched">
+          Please enter a valid username
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput [type]="hide ? 'password' : 'text'" formControlName="password">
+        <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide" type="button">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="!loginForm.get('password')?.valid && loginForm.get('password')?.touched">
+          Password must be 8–10 characters
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" class="auth-btn">
+        Sign In
+      </button>
+    </form>
+
+    <p class="auth-link">
+      Don't have an account? <a routerLink="/signUp">Sign Up</a>
+    </p>
+  </div>
+</div>

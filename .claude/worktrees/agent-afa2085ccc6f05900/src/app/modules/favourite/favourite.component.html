@@ -1,0 +1,53 @@
+<div class="list-page">
+  <div class="list-header">
+    <h1 class="page-title">
+      <mat-icon>favorite</mat-icon> My Favourites
+    </h1>
+  </div>
+
+  <div class="books-grid" *ngIf="books && books.length > 0; else emptyFav">
+    <ng-container *ngFor="let book of books">
+      <mat-card *ngIf="book.fav == true" class="book-card fade-in" (click)="BookDetail(book.id)">
+        <div class="card-image-wrapper">
+          <img class="card-img" src="{{ book.image }}" alt="{{ book.name }}" />
+        </div>
+        <mat-card-content class="card-body">
+          <h3 class="book-title">{{ book.name }}</h3>
+          <p class="book-genre">{{ book.genre }}</p>
+          <p class="book-price">&#8377; {{ book.price }}</p>
+        </mat-card-content>
+        <mat-card-actions class="card-actions" (click)="$event.stopPropagation()">
+          <button class="fav-btn" mat-icon-button *ngIf="book.fav == true; else block"
+            (click)="updateFavourite($event, book.id, book.fav)" color="warn">
+            <mat-icon>favorite</mat-icon>
+          </button>
+          <ng-template #block>
+            <button class="fav-btn" mat-icon-button *ngIf="book.fav == false; else block"
+              (click)="updateFavourite($event, book.id, book.fav)">
+              <mat-icon>favorite_border</mat-icon>
+            </button>
+          </ng-template>
+
+          <button class="cart-btn" color="primary" mat-raised-button
+            *ngIf="book.cart == true; else blockcart"
+            (click)="updateCart($event, book.id, book.cart)">
+            <mat-icon>remove_shopping_cart</mat-icon> Remove
+          </button>
+          <ng-template #blockcart>
+            <button class="cart-btn" color="primary" mat-raised-button
+              (click)="updateCart($event, book.id, book.cart)">
+              <mat-icon>add_shopping_cart</mat-icon> Add to Cart
+            </button>
+          </ng-template>
+        </mat-card-actions>
+      </mat-card>
+    </ng-container>
+  </div>
+
+  <ng-template #emptyFav>
+    <div class="empty-state">
+      <mat-icon>favorite_border</mat-icon>
+      <p>No favourites yet</p>
+    </div>
+  </ng-template>
+</div>

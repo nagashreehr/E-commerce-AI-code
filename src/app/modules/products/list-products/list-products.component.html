@@ -1,0 +1,41 @@
+<div class="products-page">
+  <div class="products-header">
+    <div>
+      <h1 class="page-title">Book Management</h1>
+      <p class="page-subtitle">Manage your book inventory</p>
+    </div>
+    <button mat-raised-button color="primary" routerLink="add-product" class="add-btn">
+      <mat-icon>add</mat-icon> Add Book
+    </button>
+  </div>
+
+  <div class="products-list" *ngIf="books">
+    <mat-card class="product-item"
+      *ngFor="let book of books | paginate: { itemsPerPage: 3, currentPage: currentPage }">
+      <div class="product-image">
+        <img src="{{book.image}}" alt="{{book.name}}">
+      </div>
+      <div class="product-info">
+        <div class="product-meta">
+          <span class="genre-badge">{{ book.genre }}</span>
+        </div>
+        <h3 class="product-name">{{ book.name }}</h3>
+        <p class="product-author">by {{ book.author }}</p>
+        <p class="product-description">{{ book.description }}</p>
+        <p class="product-price">{{ book.price | currency:'INR' }}</p>
+      </div>
+      <div class="product-actions">
+        <button mat-icon-button color="primary" matTooltip="Edit" (click)="editBooks(book)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" matTooltip="Delete" (click)="deleteBooks(book)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="pagination-wrapper">
+    <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+  </div>
+</div>
